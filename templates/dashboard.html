@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — Biblioteca{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Dashboard</h2>
+    <p class="page-subtitle">Visão geral do sistema</p>
+  </div>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total de Livros</div>
+    <div class="stat-value">{{ total_livros }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Membros</div>
+    <div class="stat-value">{{ total_membros }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Empréstimos Ativos</div>
+    <div class="stat-value">{{ emprestimos_ativos }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label" style="color: #e67e22;">Em Atraso</div>
+    <div class="stat-value" style="color: #e67e22;">{{ emprestimos_atrasados }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <p style="color: var(--text-muted); font-size: 0.875rem;">
+    Bem-vindo, <strong style="color: var(--accent)">{{ current_user.nome }}</strong>! Use o menu lateral para navegar.
+  </p>
+</div>
+{% endblock %}

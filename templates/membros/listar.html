@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Membros — Biblioteca{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Membros</h2>
+    <p class="page-subtitle">{{ membros|length }} membro(s) cadastrado(s)</p>
+  </div>
+  <a href="{{ url_for('novo_membro') }}" class="btn btn-primary">+ Novo Membro</a>
+</div>
+
+<div class="card">
+  {% if membros %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Cadastrado em</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for membro in membros %}
+        <tr>
+          <td><strong>{{ membro.nome }}</strong></td>
+          <td style="color: var(--text-muted)">{{ membro.email }}</td>
+          <td>
+            {% if membro.ativo %}
+            <span class="badge badge-success">Ativo</span>
+            {% else %}
+            <span class="badge badge-danger">Inativo</span>
+            {% endif %}
+          </td>
+          <td style="color: var(--text-muted)">{{ membro.criado_em.strftime('%d/%m/%Y') }}</td>
+          <td>
+            <a href="{{ url_for('editar_membro', id=membro.id) }}" class="btn btn-ghost btn-sm">Editar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+    <p>Nenhum membro cadastrado ainda.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

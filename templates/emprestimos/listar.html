@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Empréstimos — Biblioteca{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Empréstimos</h2>
+    <p class="page-subtitle">{{ emprestimos|length }} registro(s)</p>
+  </div>
+  {% if current_user.is_admin() %}
+  <a href="{{ url_for('novo_emprestimo') }}" class="btn btn-primary">+ Novo Empréstimo</a>
+  {% endif %}
+</div>
+
+<div class="card">
+  {% if emprestimos %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Livro</th>
+          <th>Membro</th>
+          <th>Empréstimo</th>
+          <th>Devolução Prevista</th>
+          <th>Status</th>
+          {% if current_user.is_admin() %}<th>Ações</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in emprestimos %}
+        <tr>
+          <td><strong>{{ e.livro.titulo }}</strong></td>
+          <td style="color: var(--text-muted)">{{ e.membro.nome }}</td>
+          <td style="color: var(--text-muted)">{{ e.data_emprestimo.strftime('%d/%m/%Y') }}</td>
+          <td style="color: var(--text-muted)">{{ e.data_devolucao_prevista.strftime('%d/%m/%Y') }}</td>
+          <td>
+            {% if e.status == 'devolvido' %}
+            <span class="badge badge-success">Devolvido</span>
+            {% elif e.esta_atrasado() %}
+            <span class="badge badge-danger">Atrasado</span>
+            {% else %}
+            <span class="badge badge-info">Ativo</span>
+            {% endif %}
+          </td>
+          {% if current_user.is_admin() %}
+          <td>
+            {% if e.status == 'ativo' %}
+            <form method="POST" action="{{ url_for('devolver_livro', id=e.id) }}" style="display:inline">
+              <button type="submit" class="btn btn-success btn-sm">Devolver</button>
+            </form>
+            {% else %}
+            <span style="color: var(--text-muted); font-size: 0.8rem;">{{ e.data_devolucao_real.strftime('%d/%m/%Y') }}</span>
+            {% endif %}
+          </td>
+          {% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+    <p>Nenhum empréstimo registrado ainda.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
